@@ -1,18 +1,37 @@
-#include <iostream>
-double current(double v, double r) { return v/r; }
-double power(double v, double i) { return v*i; }
-void toMilliamp(double& i) { i *= 1000; }
 
+#include <iostream>
 using namespace std;
 
-int main() {
-// v=voltag
-// r=resistance
-// i=current
+// Calculate voltage
+double voltage(double i, double r) {
+    return i * r;
+}
 
-    const double v = 10, r = 200;
-     double i = current(v,r);
-      cout << i << " A, " << power(v,i) << " W\n";
-       toMilliamp(i);
-        cout << i << " mA\n";
+// Convert milliampere to ampere
+double milliampToAmp(double milliamp) {
+    return milliamp / 1000.0;
+}
+
+int main() {
+
+    double current, resistance, milliamp;
+
+    cout << "Enter current (A): ";
+    cin >> current;
+
+    cout << "Enter resistance (Ohm): ";
+    cin >> resistance;
+
+    cout << "Voltage = "
+         << voltage(current, resistance)
+         << " V" << endl;
+
+    cout << "Enter current (mA): ";
+    cin >> milliamp;
+
+    cout << "Current = "
+         << milliampToAmp(milliamp)
+         << " A" << endl;
+
+    return 0;
 }
